@@ -134,5 +134,9 @@ jobs:
         test -f requirements.txt || exit 1
         test -f pyproject.toml || exit 1
         test -d tests || exit 1
-        test -d data || exit 1
+        # Validate per-package layout exists
+        test -d packages/task-app/src || exit 1
+        test -d packages/budget-app/src || exit 1
+        test -f packages/task-app/pyproject.toml || exit 1
+        test -f packages/budget-app/pyproject.toml || exit 1
         echo "Project structure validated"
