@@ -43,6 +43,9 @@ hatch run budget       # runs budget-app
 hatch run task-web     # task app in browser
 hatch run budget-web   # budget app in browser
 
+# Generate documentation
+hatch run docs-all     # Generate docx documentation
+
 # QA helpers
 hatch run test         # pytest
 hatch run cov          # pytest with coverage
@@ -78,6 +81,7 @@ python packages/task-app/src/task_app/main.py
 - 🎯 Keyboard shortcuts and toolbar UI matching budget app
 - 🔐 Secure authentication with bcrypt
 - 🔒 Optional data encryption (both CSV and config files)
+- ✏️ Full CRUD operations
 - ⚡ Auto-save on all operations
 - 🔄 Sortable by serial number (ascending/descending)
 
@@ -106,7 +110,7 @@ This project follows [Semantic Versioning](https://semver.org/) (SemVer):
 
 - **Version Format:** MAJOR.MINOR.PATCH (e.g., 1.0.0)
 - **Current Version:** `1.0.4`
-- **Version Location:** The `VERSION` file at the project root
+- **Single Source of Truth:** The root `VERSION` file
 - **Display:** Version is shown in the window title bar and header (e.g., "Task App v1.0.4")
 
 ### Version Components
@@ -115,32 +119,44 @@ This project follows [Semantic Versioning](https://semver.org/) (SemVer):
 - **MINOR**: Incremented for new features added in a backwards-compatible manner
 - **PATCH**: Incremented for backwards-compatible bug fixes
 
-### Updating the Version
+### Version Management
 
-To release a new version:
+**Single Source of Truth:** All packages reference the root `VERSION` file via their `pyproject.toml`:
+
+- `packages/task-app/pyproject.toml` → `../../VERSION`
+- `packages/budget-app/pyproject.toml` → `../../VERSION`
+
+Additional VERSION files exist in package directories for runtime access by the applications.
+
+### Updating the Version
 
 Using Hatch version management (recommended):
 
 ```powershell
-# Bump the version stored in VERSION (choose one):
+# Bump the version in the root VERSION file (choose one):
 hatch version patch   # X.Y.(Z+1)
 hatch version minor   # X.(Y+1).0
 hatch version major   # (X+1).0.0
 
-# Then commit and tag in git
-git add VERSION
+# Sync the VERSION to tui_common copies (for installed packages):
+hatch run sync-version
+
+# Commit and tag
+git add VERSION packages/*/src/tui_common/VERSION
 git commit -m "Bump version to $(Get-Content VERSION)"
 git tag v$(Get-Content VERSION)
 git push origin main
 git push origin v$(Get-Content VERSION)
 ```
 
-Manual approach (still works):
+Manual approach:
 
-1. Update the `VERSION` file with the new version number
-2. Commit the changes: `git commit -m "Bump version to X.Y.Z"`
-3. Tag the release: `git tag vX.Y.Z`
-4. Push with tags: `git push origin main && git push origin vX.Y.Z`
+1. Update the root `VERSION` file with the new version number
+2. Run `hatch run sync-version` to copy to tui_common locations
+3. Commit: `git add VERSION packages/*/src/tui_common/VERSION`
+4. Commit: `git commit -m "Bump version to X.Y.Z"`
+5. Tag: `git tag vX.Y.Z`
+6. Push: `git push origin main && git push origin vX.Y.Z`
 
 **CI/CD Integration**: When you push a version tag (e.g., `v1.0.4`), GitHub Actions automatically:
 
@@ -404,11 +420,14 @@ To customize expense categories, edit your config file:
 
 These Hatch scripts are available:
 
-```powershell
+```bash
 hatch run task         # run task app in terminal
 hatch run budget       # run budget app in terminal
 hatch run task-web     # run task app in browser (Textual web mode)
 hatch run budget-web   # run budget app in browser (Textual web mode)
+
+# Docs
+hatch run docs-all    # Generate application documentation in docx format
 
 # QA
 hatch run test         # run pytest
@@ -464,7 +483,7 @@ pytest --cov-report=html
 hatch run test
 ```
 
-#### Test Coverage Snapshot (pytest 8.4.2, Python 3.13)
+#### Test Coverage
 
 - 141 total tests across three modules (`tests/test_tui_common.py`, `tests/test_task_app.py`, `tests/test_budget_app.py`)
 - Critical paths (authentication, encryption, file I/O helpers) maintain 95–100% coverage
@@ -507,7 +526,6 @@ Root files:
 ├── VERSION              # Semantic version (packaged with apps)
 ├── requirements.txt     # Python dependencies
 ├── pyproject.toml       # Project configuration (repo-wide tooling)
-├── (no Makefile)        # Use Hatch scripts instead
 └── tests/               # Comprehensive test suite
   ├── conftest.py        # Test fixtures (isolated data dirs)
   ├── test_tui_common.py

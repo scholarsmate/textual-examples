@@ -1,16 +1,45 @@
-# textual-budget-app
+# budget-app
 
-This package bundles the Budget App from the textual-examples monorepo.
+## Description
+
+In today’s fast-paced world, individuals need to track and manage their expenses effectively. Your task is to build a personal expense tracker that allows users to log daily expenses, categorize them, and track spending against a monthly budget. The tracker should also be able to save and load expenses from a file for future reference.
 
 - Homepage: <https://github.com/scholarsmate/textual-examples>
-- License: Apache-2.0 (see LICENSE)
+- Author: Davin Shearer
+- License: Apache-2.0
+
+## Objectives
+
+1. Design and implement a personal expense tracker that enables users to manage their expenses
+2. Allow users to categorize expenses and set monthly budgets
+3. Implement file-handling functionality to save and load expense data
+4. Create an interactive, menu-driven interface for ease of use
+
+## Features
+
+- 💰 Track expenses with date, category, amount, and description
+- 📊 Monthly budget setting and tracking
+- ⚠️ Automatic budget warnings when limits exceeded
+- 📅 Monthly spending summaries with category breakdowns
+- 🔢 Auto-incrementing expense serial numbers
+- 🏷️ Category autocomplete with customizable categories
+- 📈 Track spending for any past month
+- 💾 Per-user CSV storage for expenses
+- 📊 DataTable display showing all expense details
+- 🎯 Keyboard shortcuts and toolbar UI matching task app
+- 🔐 Secure authentication with bcrypt
+- 🔒 Optional data encryption (both CSV and config files)
+- ✏️ Full CRUD operations with validation
+- 🎯 Keyboard shortcuts and button UI
+- ⚡ Auto-save on all operations
+- 🔄 Sortable by serial number (ascending/descending)
 
 ## Install
 
 From a local wheel or sdist build:
 
 ```powershell
-pip install textual-budget-app-*.whl
+pip install textual_budget_app-*.whl
 # or
 pip install .
 ```

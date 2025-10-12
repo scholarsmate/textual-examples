@@ -1,16 +1,41 @@
-# textual-task-app
+# task-app
 
-This package bundles the Task App from the textual-examples monorepo.
+## Description
+
+In today’s world, individuals often need to keep track of various tasks in a structured way. You are tasked with building a Task Manager that allows users to manage their tasks. The system should include user authentication, meaning each user has to log in with a username and password. Once logged in, users can create, view, update, and delete their tasks. Each user’s tasks should be stored separately, and only the authenticated user can access their tasks.
 
 - Homepage: <https://github.com/scholarsmate/textual-examples>
-- License: Apache-2.0 (see LICENSE)
+- Author: Davin Shearer
+- License: Apache-2.0
+
+## Objectives
+
+1. Design and implement a user authentication system (login and registration)
+2. Create a task management system that allows users to :
+Add, view, mark as completed, and delete tasks
+3. Use file handling to store user credentials and tasks persistently
+4. Create an interactive menu-driven interface to manage tasks
+
+## Features
+
+- ✅ Create, edit, delete, and toggle tasks
+- 📝 Tasks include serial number, title, notes, and completion status
+- 💾 Per-user CSV storage with JSON config (matching budget app pattern)
+- 🔢 Auto-incrementing serial numbers for unique task IDs
+- 📊 DataTable display showing all task details with status indicators
+- 🎯 Keyboard shortcuts and toolbar UI matching budget app
+- 🔐 Secure authentication with bcrypt
+- 🔒 Optional data encryption (both CSV and config files)
+- ✏️ Full CRUD operations
+- ⚡ Auto-save on all operations
+- 🔄 Sortable by serial number (ascending/descending)
 
 ## Install
 
 From a local wheel or sdist build:
 
 ```powershell
-pip install textual-task-app-*.whl
+pip install textual_task_app_*.whl
 # or
 pip install .
 ```

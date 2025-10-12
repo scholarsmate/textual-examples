@@ -145,13 +145,24 @@ format = "ruff format ."
 typecheck = "python -m mypy ."
 typecheck-pyright = "pyright"
 
+# Documentation
+budget-docs = "pandoc -s ./packages/budget-app/README.md --resource-path ./packages/budget-app/ -o docs/budget-app.docx"
+task-docs = "pandoc -s ./packages/task-app/README.md --resource-path ./packages/task-app/ -o docs/task-app.docx"
+docs-all = [
+    "pandoc -s ./packages/budget-app/README.md --resource-path=./packages/budget-app/ -o docs/budget-app.docx",
+    "pandoc -s ./packages/task-app/README.md --resource-path=./packages/task-app/ -o docs/task-app.docx",
+]
+
 # Build shortcuts using PEP 517 builder
 build-task = "python -m build -w -s packages/task-app"
 build-budget = "python -m build -w -s packages/budget-app"
 build-all = [
-    "python -m build -w -s packages/task-app",
-    "python -m build -w -s packages/budget-app",
+    "python -m build -w -s packages/task-app/",
+    "python -m build -w -s packages/budget-app/",
 ]
+
+# Version management - sync root VERSION to tui_common copies (for installed packages)
+sync-version = "python -c \"v = open('VERSION').read(); [open(f, 'w').write(v) for f in ['packages/task-app/src/tui_common/VERSION', 'packages/budget-app/src/tui_common/VERSION']]\""
 
 # Manage project version via VERSION file
 [tool.hatch.version]

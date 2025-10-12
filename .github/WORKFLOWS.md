@@ -62,34 +62,48 @@ All workflows use **Hatch** for consistent cross-platform development and build 
 
 ## Usage
 
-### Creating a Release
+### Version Management
 
-1. Update version in `VERSION` and both `pyproject.toml` files
-2. Commit and push to main
-3. Create and push a version tag:
+This project uses a **single source of truth** for versioning: the root `VERSION` file.
 
-   ```bash
-   git tag v1.0.2
-   git push origin v1.0.2
-   ```
+All package `pyproject.toml` files point to the root VERSION:
+- `packages/task-app/pyproject.toml` → `../../VERSION`
+- `packages/budget-app/pyproject.toml` → `../../VERSION`
 
-4. GitHub Actions will automatically build and release
-
-### Version Bumping with Hatch
+**Bumping the version:**
 
 ```bash
-# Choose one bump type
+# From the root directory, use hatch to bump version
 hatch version patch   # X.Y.(Z+1)
 hatch version minor   # X.(Y+1).0
 hatch version major   # (X+1).0.0
 
-# Tag and push
-git add VERSION
+# Sync VERSION to tui_common copies (for installed packages)
+hatch run sync-version
+
+# Commit and tag
+git add VERSION packages/*/src/tui_common/VERSION
 git commit -m "Bump version to $(cat VERSION)"
 git tag v$(cat VERSION)
 git push origin main
 git push origin v$(cat VERSION)
 ```
+
+**Note:** The `sync-version` script copies the root VERSION to `tui_common/VERSION` locations for runtime access in installed packages. During development, code reads directly from the root VERSION.
+
+### Creating a Release
+
+1. Bump version using `hatch version patch/minor/major`
+2. Run `hatch run sync-version` to sync VERSION files
+3. Commit and push to main
+4. Create and push a version tag:
+
+   ```bash
+   git tag v1.0.5
+   git push origin v1.0.5
+   ```
+
+5. GitHub Actions will automatically build and release
 
 ## Hatch Integration
 

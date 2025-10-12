@@ -24,4 +24,5 @@ data/**/*
 # build
 build/
 dist/
+docs/*.docx
 *.egg-info/
