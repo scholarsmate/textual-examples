@@ -89,9 +89,9 @@ hatch run format       # ruff formatter
 This project follows [Semantic Versioning](https://semver.org/) (SemVer):
 
 - **Version Format:** MAJOR.MINOR.PATCH (e.g., 1.0.0)
-- **Current Version:** `1.0.2`
+- **Current Version:** `1.0.4`
 - **Version Location:** The `VERSION` file at the project root
-- **Display:** Version is shown in the window title bar and header (e.g., "Task App v1.0.2")
+- **Display:** Version is shown in the window title bar and header (e.g., "Task App v1.0.4")
 
 ### Version Components
 
@@ -126,13 +126,13 @@ Manual approach (still works):
 3. Tag the release: `git tag vX.Y.Z`
 4. Push with tags: `git push origin main && git push origin vX.Y.Z`
 
-**CI/CD Integration**: When you push a version tag (e.g., `v1.0.2`), GitHub Actions automatically:
+**CI/CD Integration**: When you push a version tag (e.g., `v1.0.4`), GitHub Actions automatically:
 
 - Builds both packages with Hatch from `packages/task-app` and `packages/budget-app`
 - Creates a GitHub Release with wheel and source distribution files
 - Uploads artifacts for both Task App and Budget App
 
-See [CI-CD-SETUP.md](CI-CD-SETUP.md) for detailed information on automated builds and releases.
+See [WORKFLOWS.md](.github/WORKFLOWS.md) for detailed information on automated builds and releases.
 
 The version is automatically read from the `VERSION` file at runtime using the `get_version()` function from `tui_common`. The VERSION file is packaged with each app for runtime access.
 
@@ -146,10 +146,10 @@ Download the latest wheel files from [GitHub Releases](https://github.com/schola
 
 ```bash
 # Task app
-pip install textual-task-app-1.0.2-py3-none-any.whl
+pip install textual-task-app-1.0.4-py3-none-any.whl
 
 # Budget app
-pip install textual-budget-app-1.0.2-py3-none-any.whl
+pip install textual-budget-app-1.0.4-py3-none-any.whl
 
 # Run the apps
 task-app
@@ -221,8 +221,6 @@ Use the per-package builds from Option 2 above. Artifacts will be created in eac
 - `packages/task-app/dist/textual-task-app-<version>.tar.gz`
 - `packages/budget-app/dist/textual-budget-app-<version>-py3-none-any.whl`
 - `packages/budget-app/dist/textual-budget-app-<version>.tar.gz`
-
-See [PACKAGING.md](PACKAGING.md) for detailed information about the packaging architecture.
 
 ## Usage
 
@@ -494,7 +492,7 @@ Root files:
 ├── pyproject.toml       # Project configuration (repo-wide tooling)
 ├── (no Makefile)        # Use Hatch scripts instead
 └── tests/               # Comprehensive test suite
-  ├── conftest.py      # Test fixtures (isolated data dirs)
+  ├── conftest.py        # Test fixtures (isolated data dirs)
   ├── test_tui_common.py
   ├── test_task_app.py
   └── test_budget_app.py
@@ -506,15 +504,13 @@ Root files:
 - Each package embeds `tui_common` and includes a copy of `VERSION` for runtime
 - Build artifacts (`build/`, `dist/`) are gitignored
 
-See [PACKAGING.md](PACKAGING.md) for detailed architecture documentation.
-
 ## Application Dependencies
 
-- **textual** >= 6.2.1 - Terminal UI framework
-- **bcrypt** >= 5.0.0 - Password hashing
-- **cryptography** >= 43.0.3 - Data encryption (Fernet)
-- **rich** >= 14.1.0 - Rich text formatting
-- **platformdirs** >= 3.0.0 - OS-standard directory locations
+- **textual** - Terminal UI framework
+- **bcrypt** - Password hashing
+- **cryptography** - Data encryption (Fernet)
+- **rich** - Rich text formatting
+- **platformdirs** - OS-standard directory locations
 
 ## Development Dependencies
 
