@@ -174,10 +174,11 @@ pip install packages/budget-app/dist/textual-budget-app-*.whl
 # Run the apps
 task-app
 budget-app
+```
 
 ### Option 2b: Editable install for development (easiest CLI)
 
-```powershell
+```bash
 # Install each app in editable mode
 pip install -e packages/task-app
 pip install -e packages/budget-app
@@ -270,7 +271,7 @@ Application data is stored in OS-standard locations using `platformdirs`:
 
 ### Directory Structure
 
-```raw
+```text
 {OS-specific-data-dir}/textual-apps/
 ├── budget/
 │   ├── users.json                    # User credentials (bcrypt hashes + encryption preference)

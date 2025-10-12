@@ -133,7 +133,7 @@ class AddExpenseScreen(Screen[None]):
                 return
         except ValueError:
             self.app.notify(
-                "Invalid date format. Use YYYY-MM-DD (e.g., 2025-10-05)", severity="warning"
+                "Invalid date format. Use YYYY-MM-DD (e.g., 2025-10-13)", severity="warning"
             )
             return
 
