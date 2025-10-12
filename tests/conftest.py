@@ -33,6 +33,7 @@ def isolated_data_dir(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
         roaming: bool = False,
         ensure_exists: bool = True,
     ) -> str:
+        _ = appauthor, version, roaming  # Unused in this mock
         app_dir = test_data_dir / appname
         if ensure_exists:
             app_dir.mkdir(parents=True, exist_ok=True)

@@ -15,29 +15,29 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ['3.10', '3.11', '3.12', '3.13']
-    
+        python-version: ['3.11', '3.12', '3.13', '3.14']
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      
+
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      
+
       - name: Install build tool
         run: |
           python -m pip install --upgrade pip
-          pip install build
-      
+          pip install hatch
+
       - name: Build task-app package
         run: |
-          python -m build -w -s packages/task-app
+          hatch run build-task
 
       - name: Build budget-app package
         run: |
-          python -m build -w -s packages/budget-app
+          hatch run build-budget
 
       - name: Move artifacts to top-level dist
         shell: bash
@@ -45,7 +45,7 @@ jobs:
           mkdir -p dist
           cp packages/task-app/dist/* dist/
           cp packages/budget-app/dist/* dist/
-      
+
       - name: Verify wheel contents (Linux/Mac)
         if: runner.os != 'Windows'
         run: |
@@ -55,7 +55,7 @@ jobs:
             python -m zipfile -l "$wheel"
             echo ""
           done
-      
+
       - name: Install and verify packages
         shell: bash
         run: |
@@ -78,9 +78,9 @@ jobs:
 
           print("Console scripts detected: task-app, budget-app")
           __PY__
-      
-      - name: Upload build artifacts (Ubuntu Python 3.10 only)
-        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.10'
+
+      - name: Upload build artifacts (Ubuntu Python 3.11 only)
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
         uses: actions/upload-artifact@v4
         with:
           name: packages
@@ -90,26 +90,33 @@ jobs:
   test:
     name: Run Tests
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
-      
+          python-version: '3.11'
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-      
-      - name: Run tests with pytest
+          pip install hatch
+
+      - name: Run tests with Hatch
         run: |
-          pytest tests/ -v --cov=task_app --cov=budget_app --cov=tui_common --cov-report=xml --cov-report=term-missing || true
-      
-      - name: Run linters
+          hatch run test
+
+      - name: Run ruff linter
         run: |
-          ruff check . || true
-          mypy . || true
+          hatch run lint
+
+      - name: Run mypy type checker
+        run: |
+          hatch run typecheck
+
+      - name: Check formatting with Ruff formatter
+        run: |
+          hatch run format --check
