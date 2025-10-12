@@ -23,7 +23,7 @@ class EncryptionPromptScreen(ModalScreen[bool]):
     CSS = """
     EncryptionPromptScreen { align: center middle; }
     #encrypt-dialog {
-        width: 70;
+        width: 90;
         height: auto;
         padding: 2 3;
         border: thick $accent;
