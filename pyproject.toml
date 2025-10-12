@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
 
 [project]
 name = "textual-tui-apps"
@@ -51,8 +51,7 @@ Homepage = "https://github.com/scholarsmate/textual-examples"
 Repository = "https://github.com/scholarsmate/textual-examples"
 Issues = "https://github.com/scholarsmate/textual-examples/issues"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+## Note: The root project is not built/published; per-package builds live under packages/*.
 
 ## Black removed in favor of Ruff formatter
 
@@ -145,5 +144,4 @@ build-all = [
 path = "VERSION"
 
 # Ensure setuptools-based tools can also read dynamic version
-[tool.setuptools.dynamic]
-version = { file = "VERSION" }
+## Setuptools dynamic version not needed since we use hatchling
