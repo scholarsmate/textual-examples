@@ -34,10 +34,10 @@ python -m textual run --web --port 8000 ./packages/budget-app/src/budget_app/mai
 
 ### Hatch one-liners
 
-Hatch is integrated for development and QA. Install Hatch and use these scripts:
+Hatch is integrated for development and QA with cross-platform support. Install Hatch and use these scripts:
 
-```powershell
-# Windows PowerShell
+```bash
+# Works on all platforms (Windows, Linux, macOS)
 hatch run task         # runs task-app
 hatch run budget       # runs budget-app
 hatch run task-web     # task app in browser
@@ -48,6 +48,22 @@ hatch run test         # pytest
 hatch run cov          # pytest with coverage
 hatch run lint         # ruff
 hatch run format       # ruff formatter
+```
+
+**Note:** Hatch automatically handles path separators across platforms using context formatting.
+
+**Alternative (without Hatch):** Set `PYTHONPATH` manually before running:
+
+```powershell
+# Windows PowerShell
+$env:PYTHONPATH="packages/task-app/src;packages/budget-app/src"
+python packages/task-app/src/task_app/main.py
+```
+
+```bash
+# Linux/macOS
+export PYTHONPATH="packages/task-app/src:packages/budget-app/src"
+python packages/task-app/src/task_app/main.py
 ```
 
 ## Features
@@ -503,7 +519,7 @@ Root files:
 
 - Two Hatch projects under `packages/` build separate distributions
 - Each package embeds `tui_common` and includes a copy of `VERSION` for runtime
-- Build artifacts (`build/`, `dist/`) are gitignored
+- Build artifacts (`build/`, `dist/`) are ignored by git via .gitignore
 
 ## Application Dependencies
 

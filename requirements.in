@@ -1,11 +1,12 @@
 bcrypt
-black
 cryptography
+hatch
 mypy
+pip-tools
+pre-commit
 platformdirs
 pyright
 pytest
 pytest-cov
 ruff
 textual
-hatch
