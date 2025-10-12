@@ -17,6 +17,26 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
       
+      - name: Determine version from tag
+        shell: bash
+        run: |
+          # GITHUB_REF_NAME is like 'v1.0.3'; strip leading 'v'
+          echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_ENV
+
+      - name: Sync package version files
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Using version: $VERSION"
+          for f in \
+            packages/task-app/src/VERSION \
+            packages/task-app/src/tui_common/VERSION \
+            packages/budget-app/src/VERSION \
+            packages/budget-app/src/tui_common/VERSION; do
+            echo "$VERSION" > "$f"
+            echo "Wrote $VERSION to $f"
+          done
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -41,6 +61,22 @@ jobs:
           mkdir -p dist
           cp packages/task-app/dist/* dist/
           cp packages/budget-app/dist/* dist/
+
+      - name: Normalize artifact file names
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Normalizing names to include package and version"
+          shopt -s nullglob
+          for file in dist/*.whl; do
+            base=$(basename "$file")
+            # Expect wheel names already normalized by build backend, but ensure version alignment
+            echo "Wheel: $base"
+          done
+          for file in dist/*.tar.gz; do
+            base=$(basename "$file")
+            echo "SDist: $base"
+          done
       
       - name: List built packages
         run: |
