@@ -141,7 +141,9 @@ build-all = [
 
 # Manage project version via VERSION file
 [tool.hatch.version]
+source = "regex"
 path = "VERSION"
+pattern = "^(?P<version>.+)$"
 
 # Ensure setuptools-based tools can also read dynamic version
 ## Setuptools dynamic version not needed since we use hatchling
